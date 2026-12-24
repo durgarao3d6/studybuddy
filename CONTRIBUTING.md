@@ -38,16 +38,19 @@ Add only the files needed for the current behaviour. Each path below is relative
 
 | Step and suggested branch | Files to add or extend | Stop when you can demonstrate |
 | --- | --- | --- |
-| 1 · `feature/groq-connection` | `requirements.txt`, `.env.example`, `studybuddy/__init__.py`, `studybuddy/llm.py`, `demo.py` | Foundation. A synthetic prompt returns text and a missing key produces a clear error. Follow the steps above. |
-| 2 · `feature/assignment` | `studybuddy/assignment.py`, `tests/test_assignment.py` | P1–P2. Reject blank input. Record a task, learning level and essential versus optional topics. |
-| 3 · `feature/study-chains` | `studybuddy/prompts.py`, `studybuddy/chains.py`, `tests/test_chains.py` | P2. Explain the task and return three revision points including a check the learner can perform. |
-| 4 · `feature/learner-ui` | `app.py`, extend `requirements.txt` | P1–P2. Run `python -m streamlit run app.py`. Enter a task and see its explanation. Keep prompts and model setup out of the UI. |
-| 5 · `feature/task-context` | `studybuddy/session.py`, `tests/test_session.py` | P3. Ask a follow-up, explore a tangent, then resume. A new session must not inherit the previous task. |
-| 6 · `feature/code-evidence` | `studybuddy/review.py`, `tests/test_review.py` | P4–P5. Paste the README example and distinguish visible operations from unverified database behaviour. |
-| 7 · `feature/practice-review` | Extend `studybuddy/review.py`, `studybuddy/session.py` and their tests | P6. Ask one question, wait for an attempt and give feedback tied to the response. |
-| 8 · `feature/mentor-summary` | `studybuddy/summary.py`, `studybuddy/storage.py`, `tests/test_summary.py`, `tests/test_storage.py` | P7. Summarize evidence and unknowns. Save, reopen and delete a synthetic review in local SQLite. |
-| 9 · `test/pilot-walkthrough` | `tests/test_walkthrough.py`, `docs/pilot-checklist.md` | P1–P7. Repeat the README scenario. Record failures separately from observations about learner understanding. |
-| 10 · `docs/pilot-release` | Update `README.md` and `docs/pilot-checklist.md` | A new user can reproduce the walkthrough. Document remaining limitations and the release decision. |
+| 1 · [#1](https://github.com/durgarao3d6/studybuddy/issues/1) · `feature/groq-connection` | `requirements.txt`, `.env.example`, `studybuddy/__init__.py`, `studybuddy/llm.py`, `demo.py` | Foundation. One synthetic prompt returns text. Missing credentials produce a clear error. |
+| 2 · [#2](https://github.com/durgarao3d6/studybuddy/issues/2) · `feature/assignment` | `studybuddy/database.py`, `studybuddy/assignment.py`, `tests/test_assignment.py`, `requirements-dev.txt` | P1. Create and reopen a task after restart without Groq, a network connection or a second insert. |
+| 3 · [#3](https://github.com/durgarao3d6/studybuddy/issues/3) · `feature/learning-objectives` | `studybuddy/objectives.py`, `tests/test_objectives.py` | P2. Separate essential concepts from optional topics and retry after model failure without duplicating the task. |
+| 4 · [#4](https://github.com/durgarao3d6/studybuddy/issues/4) · `feature/study-chains` | `studybuddy/prompts.py`, `studybuddy/chains.py`, `tests/test_chains.py`, `day04_demo.py` | P2. Produce a level-appropriate explanation and three revision points, including an independent verification step. |
+| 5 · [#5](https://github.com/durgarao3d6/studybuddy/issues/5) · `feature/learner-ui` | `app.py`, `requirements.txt` | P1–P2. Enter a task, reopen it by ID and request guidance without leaving the UI. |
+| 6 · [#6](https://github.com/durgarao3d6/studybuddy/issues/6) · `feature/task-context` | `studybuddy/session.py`, `app.py`, `tests/test_session.py` | P3. A learner can park a tangent and return to the correct task without leaking context to another assignment. |
+| 7 · [#7](https://github.com/durgarao3d6/studybuddy/issues/7) · `feature/code-evidence` | `studybuddy/review.py`, `app.py`, `tests/test_review.py` | P4–P5. The learner can see what the snippet shows and what still needs checking. |
+| 8A · [#8](https://github.com/durgarao3d6/studybuddy/issues/8) · `feature/practice-review` | `studybuddy/review.py`, `studybuddy/session.py`, `app.py`, `tests/test_review.py` | P6. Wait for the learner’s prediction before giving guidance or moving forward. |
+| 8B · [#9](https://github.com/durgarao3d6/studybuddy/issues/9) · `feature/mentor-summary` | `studybuddy/summary.py`, `app.py`, `tests/test_summary.py` | P7. A mentor can distinguish demonstrated reasoning from unverified claims. |
+| 9 · [#10](https://github.com/durgarao3d6/studybuddy/issues/10) · `feature/pilot-walkthrough` | `tests/test_walkthrough.py`, `docs/pilot-checklist.md` | P1–P7. A reviewer can reproduce the walkthrough and identify where a learner needs help. |
+| 10 · [#11](https://github.com/durgarao3d6/studybuddy/issues/11) · `feature/pilot-release` | `README.md`, `docs/pilot-checklist.md` | P1–P7. A new developer can run the pilot and understand any remaining limitations. |
+
+Day 8 has two 45–60 minute branches. Start 8B after 8A. The Day 2 [SQLite guide](docs/assignment-storage.md) covers the database schema and restart test. Save assignments before AI analysis. Summary previews remain in session for v0.1.
 
 At step 2, add pytest to the development dependencies. Run `python -m pytest -q` from the root. Start with a blank task and a valid task. For later model-dependent tests, pass a fake model with a known reply so tests can run without a real key. Keep live model checks separate. Update the UI and dependencies as each step needs them.
 

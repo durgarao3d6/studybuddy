@@ -29,15 +29,37 @@ A useful mentoring session should do the following.
 
 If the trainee asks about caching, explain its relevance briefly and offer to return to it after the pagination check. Let the learner decide.
 
-## Scope for v0.1
+## Current scope — StudyBuddy v0.1
 
-| Build first | Defer until we have evidence of need |
+The pilot is an AI-assisted technical mentor. A trainee should be able to complete one assignment review in a local Streamlit app. These are planned capabilities. Each row describes what to demonstrate, not a claim that it already works.
+
+| ID | Trainee action | Evidence for the reviewer |
+| --- | --- | --- |
+| P1 | Enter an assigned programming task. | The app shows the task back and asks for clarification if it is empty. |
+| P2 | Understand the essential concepts. | The trainee can explain why an essential concept matters and distinguish it from an optional tangent. |
+| P3 | Ask follow-up questions in context. | After a detour, the assistant can return to the original requirement. |
+| P4 | Submit a sanitized implementation. | The trainee can paste a synthetic or approved sanitized snippet for reading only. The app never executes it. |
+| P5 | Identify assumptions that need verification. | The review separates the claim, visible code evidence and a concrete check for anything uncertain. |
+| P6 | Take part in a simulated technical review. | The assistant asks one question at a time and waits for the trainee’s reasoning before giving feedback. |
+| P7 | Generate a learning summary for a mentor. | The summary distinguishes demonstrated understanding, unresolved questions and the next independent task. |
+
+Use Groq for the first working path. Keep only the session state needed for the walkthrough. A mentor makes the final judgement.
+
+## Future scope and explicit exclusions
+
+None of the following is required for v0.1. These are options to reconsider only if pilot evidence justifies the extra work.
+
+| Outside the pilot | When to reconsider |
 | --- | --- |
-| One assignment, a learner level and a small sanitized snippet | Repository ingestion, Jira and code execution |
-| Task-specific explanations and three revision points | General-purpose tutoring and large document search |
-| Guided questions, evidence checks and a mentor summary | Automated performance grading and analytics |
-| Local Streamlit interface and minimal SQLite state | Hosted multi-user access and enterprise sign-in |
-| Groq with one configurable model | Automatic routing, fallback, Claude CLI, Ollama and multi-agent orchestration |
+| Multiple autonomous agents and dynamic model routing | A repeatable evaluation exposes a failure that a fixed workflow or configured model cannot address. |
+| Claude CLI integration, additional providers and automatic fallback | A concrete deployment need emerges and authentication, data handling and provider terms have been reviewed. |
+| Enterprise authentication, Jira integration and repository ingestion | An approved team deployment requires identity or assignment synchronization. |
+| Automated code execution | Static review proves insufficient and an isolated execution environment has passed a security review. |
+| Advanced analytics and automated grading | Mentors identify a specific evidence gap. Preserve human oversight and assess privacy before collecting additional data. |
+| Vector databases | Retrieval tests show simpler document search is inadequate. |
+| Microservices and Kubernetes | Measured scaling or operational requirements justify distributed deployment. |
+
+For each pull request, use the [scope review and incremental folder plan](CONTRIBUTING.md). Evaluate the submitted increment only. Record future ideas separately.
 
 ## Architecture and decisions
 

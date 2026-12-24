@@ -35,7 +35,7 @@ The pilot is an AI-assisted technical mentor. A trainee should be able to comple
 
 | ID | Trainee action | Evidence for the reviewer |
 | --- | --- | --- |
-| P1 | Enter an assigned programming task. | The app shows the task back and asks for clarification if it is empty. |
+| P1 | Enter and reopen an assignment by ID. | Blank input is rejected. A saved task survives a restart or a failed AI call. |
 | P2 | Understand the essential concepts. | The trainee can explain why an essential concept matters and distinguish it from an optional tangent. |
 | P3 | Ask follow-up questions in context. | After a detour, the assistant can return to the original requirement. |
 | P4 | Submit a sanitized implementation. | The trainee can paste a synthetic or approved sanitized snippet for reading only. The app never executes it. |
@@ -63,7 +63,7 @@ For each pull request, use the [scope review and incremental folder plan](CONTRI
 
 ## Architecture and decisions
 
-The proposed flow is **Streamlit → Python workflow → prompt templates → model client**. Save only the session state needed to resume a review. Keep prompts outside the UI and provider setup inside `studybuddy/llm.py`. The workflow calls `get_llm()` and uses the returned chat client. Code decides the order of the steps.
+Save the assignment in SQLite before requesting AI analysis. Streamlit displays the saved task by ID. The Python workflow reads that task, closes the database connection and calls Groq through `studybuddy/llm.py`. A retry uses the same ID. See the [assignment storage guide](docs/assignment-storage.md) for the schema, file boundaries and restart test.
 
 Start with Groq and `openai/gpt-oss-20b`. In a preliminary comparison of three recursion prompts, 20B averaged 0.764 seconds and 4.00/5, while 120B averaged 0.862 seconds and 3.67/5. One run per prompt cannot establish general performance. Revisit this choice using code-review examples. Consider Gemini only after the core workflow works and the data policy is approved. Never silently forward a failed request to another provider.
 
@@ -73,18 +73,19 @@ Allow roughly 90–120 minutes per increment. Cut scope when an item runs long. 
 
 | Day | Working increment | How to check it |
 | --- | --- | --- |
-| 1 | Python project and Groq connection | One synthetic question returns text. A missing key gives a helpful error. |
-| 2 | Assignment breakdown | Separate essential concepts from optional topics. |
-| 3 | Explanation and revision chain | Produce three relevant points including one verification step. |
-| 4 | Streamlit walkthrough | A learner can enter a task and get guidance without the terminal. |
-| 5 | Follow-up questions | A tangent can be parked and the original task resumed. |
-| 6 | Code comprehension | Separate a learner’s claim from what the snippet shows. |
-| 7 | Practice review | Ask one question at a time and wait for an attempt. |
-| 8 | Mentor summary and minimal storage | Reopen a synthetic review and clear its saved state. |
-| 9 | Observed pilot | Watch a learner attempt a similar task independently and record friction. |
-| 10 | Fixes and release decision | Repeat the acceptance test and document limitations. |
+| 1 · [#1](https://github.com/durgarao3d6/studybuddy/issues/1) | Connect StudyBuddy to Groq | One synthetic prompt returns text. Missing credentials produce a clear error. |
+| 2 · [#2](https://github.com/durgarao3d6/studybuddy/issues/2) | Save and reopen assignments in SQLite | Create and reopen a task after restart without Groq, a network connection or a second insert. |
+| 3 · [#3](https://github.com/durgarao3d6/studybuddy/issues/3) | Derive learning objectives from a saved assignment | Separate essential concepts from optional topics and retry after model failure without duplicating the task. |
+| 4 · [#4](https://github.com/durgarao3d6/studybuddy/issues/4) | Build task-aware explanation and revision chains | Produce a level-appropriate explanation and three revision points, including an independent verification step. |
+| 5 · [#5](https://github.com/durgarao3d6/studybuddy/issues/5) | Build the first Streamlit walkthrough | Enter a task, reopen it by ID and request guidance without leaving the UI. |
+| 6 · [#6](https://github.com/durgarao3d6/studybuddy/issues/6) | Keep follow-up questions tied to the current task | A learner can park a tangent and return to the correct task without leaking context to another assignment. |
+| 7 · [#7](https://github.com/durgarao3d6/studybuddy/issues/7) | Separate implementation claims from code evidence | The learner can see what the snippet shows and what still needs checking. |
+| 8A · [#8](https://github.com/durgarao3d6/studybuddy/issues/8) | Ask one technical review question at a time | Wait for the learner’s prediction before giving guidance or moving forward. |
+| 8B · [#9](https://github.com/durgarao3d6/studybuddy/issues/9) | Prepare a mentor summary and verify independent understanding | A mentor can distinguish demonstrated reasoning from unverified claims. |
+| 9 · [#10](https://github.com/durgarao3d6/studybuddy/issues/10) | Test the full pilot with synthetic assignments | A reviewer can reproduce the walkthrough and identify where a learner needs help. |
+| 10 · [#11](https://github.com/durgarao3d6/studybuddy/issues/11) | Fix pilot blockers and document the release decision | A new developer can run the pilot and understand any remaining limitations. |
 
-**Start with Day 1 above.** Earlier challenge issues are learning references. Skip historical exercises already completed and defer optional provider integrations. See [the contribution and review guide](CONTRIBUTING.md) for the first branch and review process.
+Start with #1. Day 8 has two short, sequential tasks. Keep one issue active at a time. See [the branch guide](CONTRIBUTING.md) for the files to add each day. These are pilot days, separate from the original learning challenge.
 
 ## How we will evaluate the pilot
 

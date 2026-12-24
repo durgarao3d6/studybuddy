@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.streamlit/secrets.toml
+*.sqlite*
+*.db
+*.db-*
+*.log
+local_data/
+sessions/
+day03-results.json

@@ -1,0 +1,8 @@
+langchain-core>=1,<2
+langchain-groq>=1,<2
+langchain-ollama>=1,<2
+python-dotenv>=1,<2
+pydantic>=2,<3
+streamlit>=1.42,<2
+pypdf>=5,<8
+beautifulsoup4>=4.12,<5

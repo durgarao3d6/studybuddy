@@ -1,0 +1,8 @@
+StudyBuddy original notes · CC0 1.0
+Python loops and tests
+
+A for loop visits each item in an iterable. Use enumerate(items) when both the position and the item matter. A while loop repeats while its condition is true. Update the state inside the loop so it can finish.
+
+break exits the innermost loop. continue skips the rest of the current iteration. A loop's else clause runs after normal exhaustion, including an empty iterable, but not after break.
+
+Test a search with an empty list, a match and no match. Predict the output before running the example. If the first item matches, does the loop still inspect the last item?

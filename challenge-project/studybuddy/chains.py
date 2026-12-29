@@ -1,7 +1,7 @@
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableLambda
 
-from .prompts import EXPLAIN, REVISE
+from .prompts import EXPLAIN, REVISE, SUMMARY
 from .llm import get_llm
 from .schemas import FlashcardSet, Quiz
 
@@ -34,3 +34,25 @@ def make_flashcards(topic):
 def make_quiz(topic):
     return _generate(topic, Quiz, "Write 3 questions with 4 choices each. "
                      "Use a zero-based correct_index (0 through 3).")
+
+
+def summarise_chain(model=None):
+    """Build lazily so loading documents needs no credentials."""
+    return SUMMARY | (model if model is not None else get_llm()) | StrOutputParser()
+
+
+def summarise(docs, method="stuff", *, model=None):
+    parts = [d.page_content.strip() for d in docs]
+    if not parts or not all(parts):
+        raise ValueError("Missing text. Check files or run OCR before summarising.")
+    if method not in {"stuff", "map-reduce"}:
+        raise ValueError("Use stuff or map-reduce")
+    if any(len(p) > 8000 for p in parts):
+        raise ValueError("Split long pages into smaller parts first.")
+    chain = summarise_chain(model)
+    if method == "map-reduce":
+        parts = chain.batch([{"text": p} for p in parts], config={"max_concurrency": 1})
+    text = "\n\n".join(parts)
+    if len(text) > 8000:
+        raise ValueError("Use smaller inputs or another reduction pass.")
+    return chain.invoke({"text": text})

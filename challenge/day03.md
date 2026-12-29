@@ -14,3 +14,11 @@ Groq cloud only. One timed call per prompt after a warm-up. Each cell shows full
 20B scored 4/5 on every task. The nesting doll analogy helped explain recursion. Both models returned 24 and withheld the quiz answer. I preferred 120B’s quiz because it required tracing an unfamiliar recurrence. The 20B trace could label caller and callee more clearly.
 
 These six observations do not establish general speed or accuracy. Ollama, cost and token usage were not measured. Set LLM_PROVIDER=groq and GROQ_MODEL=openai/gpt-oss-20b in .env. Keep secrets out of Git.
+
+## What changed when switching providers?
+
+Open weights can be downloaded under the model licence. Closed weights stay with their provider. Either way, hosting is a separate choice. Groq processes prompts remotely under account limits. Local Ollama uses device resources and can work offline after download. Check context length, cost and account quotas for the chosen model before a larger run.
+
+langchain-core defines the interface. Integration packages provide clients. LangChain helps build agents, LangGraph manages stateful workflows and LangSmith supports tracing. The factory isolates provider selection so a prompt does not need to know where inference runs.
+
+**Self-check.** Why would this two-model comparison be insufficient evidence to claim that one provider is faster?

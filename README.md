@@ -2,7 +2,9 @@
 
 An AI-assisted mentoring pilot for junior software engineers and the people who review their work.
 
-**Status — design stage.** This repository starts with the pilot plan. The application and the outcomes below have yet to be tested with trainees.
+**Pilot status — design stage.** The workplace pilot below is separate from the [challenge notes](challenge/) and [runnable Python learning app](challenge-project/README.md). The pilot outcomes have yet to be tested with trainees.
+
+![StudyBuddy challenge app, Day 7](challenge-project/docs/day07.png)
 
 ## The problem
 
